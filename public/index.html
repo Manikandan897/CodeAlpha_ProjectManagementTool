@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskBoard | Project Management Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="auth-view" class="view hidden">
+  <div class="auth-box">
+    <h1 class="brand">TaskBoard</h1>
+    <h2 id="auth-title">Log in</h2>
+    <form id="auth-form">
+      <input id="name-field" class="hidden" name="name" placeholder="Full name">
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="password" type="password" placeholder="Password (6+ characters)" required>
+      <button id="auth-submit" type="submit">Log in</button>
+      <p id="auth-error" class="error"></p>
+    </form>
+    <button id="toggle-auth" class="link">Need an account? Register</button>
+  </div>
+</section>
+
+<section id="app-view" class="view hidden">
+  <header class="topbar">
+    <h1 class="brand">TaskBoard</h1>
+    <div class="right">
+      <button id="notif-btn" class="ghost">Notifications <span id="notif-count" class="badge hidden">0</span></button>
+      <span id="me-name" class="muted"></span>
+      <button id="logout" class="ghost">Log out</button>
+    </div>
+  </header>
+  <main class="container">
+    <h2>Your projects</h2>
+    <form id="new-project-form" class="inline-form">
+      <input name="name" placeholder="New project name" required>
+      <input name="description" placeholder="Short description">
+      <button type="submit">Create project</button>
+    </form>
+    <div id="project-list" class="grid"></div>
+  </main>
+</section>
+
+<section id="project-view" class="view hidden">
+  <header class="topbar">
+    <button id="back" class="ghost">← All projects</button>
+    <div class="right">
+      <button id="notif-btn2" class="ghost">Notifications <span id="notif-count2" class="badge hidden">0</span></button>
+      <button id="logout2" class="ghost">Log out</button>
+    </div>
+  </header>
+  <main class="container">
+    <div class="project-head">
+      <div>
+        <h2 id="project-title"></h2>
+        <p id="project-desc" class="muted"></p>
+        <div id="members"></div>
+      </div>
+      <form id="add-member-form" class="inline-form">
+        <input name="email" type="email" placeholder="Add member by email" required>
+        <button type="submit">Add member</button>
+      </form>
+    </div>
+    <div id="board" class="board"></div>
+  </main>
+</section>
+
+<div id="task-modal" class="modal hidden">
+  <div class="modal-box">
+    <form id="task-form">
+      <h3>Edit task</h3>
+      <label>Title <input name="title" id="task-title" required></label>
+      <label>Description <textarea name="description" id="task-desc" rows="3"></textarea></label>
+      <div class="row">
+        <label>Status
+          <select name="status" id="task-status">
+            <option value="todo">To Do</option>
+            <option value="in_progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+        <label>Assignee <select name="assigneeId" id="task-assignee"></select></label>
+        <label>Due date <input type="date" name="dueDate" id="task-due"></label>
+      </div>
+      <div class="row actions">
+        <button type="submit">Save changes</button>
+        <button type="button" id="close-task" class="ghost">Close</button>
+        <button type="button" id="delete-task" class="danger">Delete task</button>
+      </div>
+    </form>
+    <h4>Comments</h4>
+    <div id="comments"></div>
+    <form id="comment-form" class="inline-form">
+      <input name="text" placeholder="Write a comment" required>
+      <button type="submit">Post</button>
+    </form>
+  </div>
+</div>
+
+<div id="notif-panel" class="notif-panel hidden"><div id="notif-list"></div></div>
+<div id="toast" class="toast"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
